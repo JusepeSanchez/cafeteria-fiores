@@ -42,7 +42,7 @@ class OrderSerializer(serializers.ModelSerializer):
             if pickup_at is None or timezone.localtime(pickup_at).date() != now.date():
                 raise serializers.ValidationError({"pickup_at": "La hora de retiro debe ser hoy."})
             local_pickup = timezone.localtime(pickup_at)
-            if local_pickup.hour < 8 or local_pickup.hour >= 18:
+            if local_pickup.hour < 8 or local_pickup.hour > 18 or (local_pickup.hour == 18 and (local_pickup.minute or local_pickup.second or local_pickup.microsecond)):
                 raise serializers.ValidationError({"pickup_at": "El retiro debe ser entre 08:00 y 18:00."})
             if pickup_at < timezone.now() + timedelta(minutes=20):
                 raise serializers.ValidationError({"pickup_at": "Solicita el retiro con al menos 20 minutos de anticipación."})
