@@ -89,18 +89,16 @@ Un cliente solo puede leer categorías y productos. Las escrituras del catálogo
 
 ## Publicación
 
-La configuración inicial usa Render para la API y PostgreSQL, y Netlify para el cliente. `render.yaml` crea la API y la base; `netlify.toml` configura el build del cliente y la carga directa de sus rutas. El proyecto necesita estar en un repositorio GitHub vinculado a ambas cuentas.
+El repositorio público es [JusepeSanchez/cafeteria-fiores](https://github.com/JusepeSanchez/cafeteria-fiores). El frontend está publicado en Netlify y la API con PostgreSQL en Render. `render.yaml` define ambos recursos y `netlify.toml` configura la compilación y las rutas del cliente.
 
-1. Publica el repositorio en GitHub y conéctalo a Render.
-2. En Render, crea el Blueprint desde `render.yaml`. Render genera `SECRET_KEY`, migra y carga usuarios/productos al desplegar.
-3. Copia la URL `onrender.com` de la API y configúrala en Netlify como `VITE_API_URL=https://<api-publica>/api`.
-4. Publica `frontend/` en Netlify desde el mismo repositorio.
-5. Añade en Render el dominio de Netlify a `CORS_ALLOWED_ORIGINS`, por ejemplo `https://<sitio>.netlify.app`, y guarda la URL de la API en `README.md`.
-6. Verifica login, catálogo, creación de pedido y avance de estado en las URLs públicas; deja ambas URLs y las credenciales de prueba activas hasta la evaluación.
+| Componente | URL pública |
+| --- | --- |
+| Frontend (Netlify) | https://cafeteria-fiores-1xs4.netlify.app |
+| API (Render) | https://cafeteria-fiores-api-dd7m.onrender.com/api/ |
 
-**URLs públicas:** se completan después de crear el repositorio y desplegar los servicios. El entorno de trabajo no tiene acceso a las cuentas GitHub, Render o Netlify del estudiante, por lo que no puede inventar ni publicar URLs a nombre de esas cuentas.
+En Netlify, `VITE_API_URL` debe apuntar a `https://cafeteria-fiores-api-dd7m.onrender.com/api`. En Render, `CORS_ALLOWED_ORIGINS` permite el origen `https://cafeteria-fiores-1xs4.netlify.app`. Después de cambiar cualquiera de estas variables, se debe volver a desplegar el servicio o sitio correspondiente.
 
-Los recursos gratuitos de Render pueden suspenderse por inactividad; además, su PostgreSQL gratuito expira a los 30 días. Comprueba que el plazo de la evaluación cabe en ese periodo o usa la alternativa gratuita que indique el curso y deja los datos y URLs activos hasta la calificación. Consulta las [limitaciones vigentes de Render](https://render.com/docs/free).
+Las cuentas de demostración se cargan al desplegar con `python manage.py seed_data`; la contraseña de prueba es `demo1234`. Render puede suspender los servicios gratuitos por inactividad y su base PostgreSQL gratuita expira a los 30 días. Mantén los servicios y los datos disponibles hasta la evaluación y verifica las [limitaciones vigentes de Render](https://render.com/docs/free).
 
 ## Commits
 
