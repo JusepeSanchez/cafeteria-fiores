@@ -7,6 +7,7 @@ backend/staticfiles/
 backend/.env
 frontend/.env
 frontend/node_modules/
+node_modules/
 frontend/dist/
 work/
 outputs/
