@@ -60,7 +60,7 @@ La API local está en `http://127.0.0.1:8000/api/`. También puedes instalar las
 | `cliente1` | Cliente |
 | `cliente2` | Cliente |
 
-El comando carga cuatro categorías y 22 productos, con existencias positivas y productos agotados. Correrlo otra vez no duplica categorías ni productos. Las cuentas son únicamente datos de demostración; cambia o elimina sus contraseñas antes de usar una base de datos real.
+El comando carga cuatro categorías y 22 productos, con existencias positivas, productos sin stock y un producto marcado no disponible. Correrlo otra vez no duplica categorías ni productos. Las cuentas son únicamente datos de demostración; cambia o elimina sus contraseñas antes de usar una base de datos real.
 
 ## API
 

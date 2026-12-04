@@ -31,7 +31,7 @@ class Command(BaseCommand):
             ("CAF-011", "Cheesecake", "Porción de cheesecake", "Pastelería", 3500, 7),
             ("CAF-012", "Muffin arándano", "Muffin de arándano", "Pastelería", 2100, 13),
             ("CAF-013", "Galleta avena", "Galleta de avena", "Pastelería", 1200, 20),
-            ("CAF-014", "Torta del día", "Porción de torta", "Pastelería", 3800, 0),
+            ("CAF-014", "Torta del día", "Porción de torta", "Pastelería", 3800, 4),
             ("CAF-015", "Sándwich ave palta", "Pollo y palta", "Sandwiches", 5200, 8),
             ("CAF-016", "Sándwich vegetariano", "Verduras asadas", "Sandwiches", 4900, 6),
             ("CAF-017", "Sándwich jamón queso", "Jamón y queso", "Sandwiches", 4500, 10),
@@ -42,7 +42,7 @@ class Command(BaseCommand):
             ("CAF-022", "Té helado", "Té helado de limón", "Bebidas", 2000, 9),
         ]
         for code, name, description, category, price, stock in catalog:
-            Product.objects.update_or_create(code=code, defaults={"name": name, "description": description, "category": records[category], "price": price, "stock": stock, "available": True})
+            Product.objects.update_or_create(code=code, defaults={"name": name, "description": description, "category": records[category], "price": price, "stock": stock, "available": code != "CAF-014"})
         password = "demo1234"
         for username, role in [("encargado", "encargado"), ("cliente1", "cliente"), ("cliente2", "cliente")]:
             user, created = User.objects.get_or_create(username=username, defaults={"email": f"{username}@fiores.local", "role": role})
