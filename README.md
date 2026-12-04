@@ -96,7 +96,7 @@ El repositorio público es [JusepeSanchez/cafeteria-fiores](https://github.com/J
 | Frontend (Netlify) | https://cafeteria-fiores-1xs4.netlify.app |
 | API (Render) | https://cafeteria-fiores-api-dd7m.onrender.com/api/ |
 
-En Netlify, `VITE_API_URL` debe apuntar a `https://cafeteria-fiores-api-dd7m.onrender.com/api`. En Render, `CORS_ALLOWED_ORIGINS` permite el origen `https://cafeteria-fiores-1xs4.netlify.app`. Después de cambiar cualquiera de estas variables, se debe volver a desplegar el servicio o sitio correspondiente.
+`netlify.toml` configura `VITE_API_URL` como `https://cafeteria-fiores-api-dd7m.onrender.com/api`. En Render, `CORS_ALLOWED_ORIGINS` permite el origen `https://cafeteria-fiores-1xs4.netlify.app`. Después de cambiar cualquiera de estas variables, se debe volver a desplegar el servicio o sitio correspondiente.
 
 Las cuentas de demostración se cargan al desplegar con `python manage.py seed_data`; la contraseña de prueba es `demo1234`. Render puede suspender los servicios gratuitos por inactividad y su base PostgreSQL gratuita expira a los 30 días. Mantén los servicios y los datos disponibles hasta la evaluación y verifica las [limitaciones vigentes de Render](https://render.com/docs/free).
 
