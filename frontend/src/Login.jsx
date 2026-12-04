@@ -1,0 +1,9 @@
+import { useState } from 'react'
+import { ArrowRight, Coffee, LoaderCircle } from './Icons.jsx'
+function Login({ onLogin, error, busy }) {
+  const [username, setUsername] = useState('')
+  const [password, setPassword] = useState('')
+  return <div className="login-page"><div className="login-art"><div className="art-ring ring-one"/><div className="art-ring ring-two"/><div className="art-copy"><span className="eyebrow light">CAFETERÍA FIORES</span><h1>Un buen día<br/>empieza aquí.</h1><p>Café de especialidad, algo rico y un lugar para bajar el ritmo.</p><div className="art-stamp"><Coffee size={23}/><span>DESDE TEMPRANO<br/>HASTA LA ÚLTIMA TAZA</span></div></div><div className="art-bean bean-one"/><div className="art-bean bean-two"/></div>
+    <div className="login-panel"><div className="login-box"><div className="mobile-mark"><Coffee size={21}/></div><span className="eyebrow">BIENVENIDO A FIORES</span><h2>Qué bueno verte.</h2><p className="muted">Ingresa a tu cuenta para continuar.</p><form onSubmit={event => { event.preventDefault(); onLogin(username, password) }}><label>Usuario<input autoComplete="username" value={username} onChange={e => setUsername(e.target.value)} placeholder="Tu usuario" required/></label><label>Contraseña<input autoComplete="current-password" type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Tu contraseña" required/></label>{error && <div className="form-error">{error}</div>}<button className="primary full" disabled={busy}>{busy ? <><LoaderCircle className="spin" size={17}/>Ingresando...</> : <>Ingresar <ArrowRight size={17}/></>}</button></form><div className="login-note"><span className="note-line"/>Tus credenciales son personales<span className="note-line"/></div></div><div className="login-foot">© Fiores · Cafetería de barrio</div></div></div>
+}
+export default Login
