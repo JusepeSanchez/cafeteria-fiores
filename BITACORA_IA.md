@@ -6,7 +6,7 @@ Se usó un agente de IA (Codex) para interpretar la guía, proponer estructura d
 
 | Error detectado en una primera versión | Corrección aplicada |
 | --- | --- |
-| Se intentó calcular la anticipación con `timezone.timedelta`, que no existe en `django.utils.timezone`. | Se importó `timedelta` desde `datetime` y se mantuvo la comparación con el reloj de Django. |
+| La bitácora afirmaba que `timezone.timedelta` no existe. Esa afirmación era incorrecta: Django sí lo expone. | Se corrigió el registro. El código importa `timedelta` desde `datetime` para calcular la anticipación de forma explícita y mantiene la comparación con el reloj de Django. |
 | La vista `advance` de pedidos era un método normal y DRF no la iba a publicar como ruta de detalle. | Se agregó el decorador `@action(detail=True, methods=["post"])`, que registra `/orders/{id}/advance/`. |
 | La interfaz consultaba solamente la primera página de cada lista, por lo que ocultaba datos después del décimo registro. | Se agregó `apiAll`, que sigue el enlace `next` hasta recuperar las páginas restantes. |
 | El diseño inicial dependía de una librería de iconos y de fuentes externas que no eran necesarias para las tecnologías de la guía. | Se sustituyeron los iconos por SVG locales y se quitaron las fuentes remotas. |
