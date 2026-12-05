@@ -11,11 +11,13 @@ Se usó un agente de IA (Codex) para interpretar la guía, proponer estructura d
 | La interfaz consultaba solamente la primera página de cada lista, por lo que ocultaba datos después del décimo registro. | Se agregó `apiAll`, que sigue el enlace `next` hasta recuperar las páginas restantes. |
 | El diseño inicial dependía de una librería de iconos y de fuentes externas que no eran necesarias para las tecnologías de la guía. | Se sustituyeron los iconos por SVG locales y se quitaron las fuentes remotas. |
 | La primera navegación del cliente solo cambiaba estado interno y no podía abrir una sección mediante una dirección directa. | Se añadieron rutas hash recargables y una pantalla de acceso denegado cuando el rol intenta entrar a la sección del otro rol. |
+| En una revisión inicial no se detectó que la actividad de Moodle ahora pedía el rol `barista`; el proyecto solo contemplaba cliente y encargado. | Se agregó el rol al modelo y a la migración, se habilitó el acceso del barista a pedidos y avance de estado, se mantuvo bloqueado el catálogo, y se añadió el usuario de prueba. Se revisó contra el enunciado actualizado. |
 
 ## Solicitudes aceptadas
 
 - Interpretar la guía adjunta como requisitos del proyecto y crear backend Django REST, cliente React, historial de commits, README y bitácora.
 - Incluir todas las funcionalidades y realizar los commits necesarios.
+- Agregar la extensión de la evaluación para `barista` cuando se detectó en el enunciado de Moodle.
 - Autorizar acceso de red para instalar paquetes y preparar dependencias.
 - Se confirmó que el proyecto debe limitarse a herramientas de la guía; por eso el cliente usa React/Vite sin bibliotecas de iconos externas.
 
@@ -23,5 +25,5 @@ Se usó un agente de IA (Codex) para interpretar la guía, proponer estructura d
 
 - `manage.py check`: sin problemas de configuración.
 - Migraciones de Django: generadas y aplicadas.
-- `seed_data`: carga 4 categorías, 22 productos y 3 cuentas de prueba.
+- `seed_data`: carga 4 categorías, 22 productos y 4 cuentas de prueba, incluido `barista`.
 - `npm run build`: compilación de producción de React/Vite.
