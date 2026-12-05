@@ -57,6 +57,7 @@ La API local está en `http://127.0.0.1:8000/api/`. También puedes instalar las
 | Usuario | Rol |
 | --- | --- |
 | `encargado` | Encargado |
+| `barista` | Barista: ve los pedidos y avanza su estado; no puede modificar el catálogo. |
 | `cliente1` | Cliente |
 | `cliente2` | Cliente |
 
@@ -79,13 +80,13 @@ Las listas usan paginación de 10 elementos. Los errores de validación son JSON
 | `GET` | `/products/` | Autenticado | Catálogo paginado. Admite `search` (nombre/código), `category` y `available`. |
 | `GET` | `/products/{id}/` | Autenticado | Detalle de producto. |
 | `POST`, `PUT`, `PATCH`, `DELETE` | `/products/`, `/products/{id}/` | Encargado | CRUD de productos; validación `CAF-000`, precio entre $100 y $20.000 y stock no negativo. |
-| `GET` | `/orders/` | Autenticado | El cliente ve solo sus pedidos; el encargado ve todos. Admite `date=AAAA-MM-DD` y `status`. |
+| `GET` | `/orders/` | Autenticado | Cliente: ve sus pedidos. Encargado y barista: ven todos, incluidos los del día con `date=AAAA-MM-DD`. Admite `status`. |
 | `POST` | `/orders/` | Cliente | Crea pedido y descuenta stock de forma atómica. Máximo 10 unidades, retiro hoy de 08:00 a 18:00 y al menos 20 minutos de anticipación. |
-| `GET` | `/orders/{id}/` | Dueño o encargado | Detalle del pedido. Un pedido ajeno devuelve `404` al cliente. |
+| `GET` | `/orders/{id}/` | Dueño, encargado o barista | Detalle del pedido. Un pedido ajeno devuelve `404` al cliente. |
 | `POST` | `/orders/{id}/cancel/` | Dueño, pedido pendiente | Cancela el pedido y repone stock dentro de una transacción. |
-| `POST` | `/orders/{id}/advance/` | Encargado | Avanza solo a la siguiente etapa: Pendiente → En preparación → Listo → Entregado. |
+| `POST` | `/orders/{id}/advance/` | Encargado o barista | Avanza solo a la siguiente etapa: Pendiente → En preparación → Listo → Entregado. |
 
-Un cliente solo puede leer categorías y productos. Las escrituras del catálogo y el avance de pedidos son del encargado. El servidor valida cada regla de negocio; la interfaz no es una barrera de seguridad.
+Un cliente y un barista solo pueden leer categorías y productos. Las escrituras del catálogo son exclusivas del encargado; el barista comparte con él la consulta y el avance de pedidos. El servidor valida cada regla de negocio; la interfaz no es una barrera de seguridad.
 
 ## Publicación
 

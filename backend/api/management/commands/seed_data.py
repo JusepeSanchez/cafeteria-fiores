@@ -44,10 +44,10 @@ class Command(BaseCommand):
         for code, name, description, category, price, stock in catalog:
             Product.objects.update_or_create(code=code, defaults={"name": name, "description": description, "category": records[category], "price": price, "stock": stock, "available": code != "CAF-014"})
         password = "demo1234"
-        for username, role in [("encargado", "encargado"), ("cliente1", "cliente"), ("cliente2", "cliente")]:
+        for username, role in [("encargado", "encargado"), ("barista", "barista"), ("cliente1", "cliente"), ("cliente2", "cliente")]:
             user, created = User.objects.get_or_create(username=username, defaults={"email": f"{username}@fiores.local", "role": role})
             user.role = role
             if created:
                 user.set_password(password)
             user.save()
-        self.stdout.write(self.style.SUCCESS("Carga lista: 4 categorías, 22 productos y 3 usuarios de prueba."))
+        self.stdout.write(self.style.SUCCESS("Carga lista: 4 categorías, 22 productos y 4 usuarios de prueba."))

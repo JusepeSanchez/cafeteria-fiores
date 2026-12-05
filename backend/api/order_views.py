@@ -16,7 +16,7 @@ class OrderViewSet(viewsets.ModelViewSet):
 
     def get_queryset(self):
         queryset = Order.objects.select_related("customer").prefetch_related("items__product")
-        visible = queryset if self.request.user.role == "encargado" else queryset.filter(customer=self.request.user)
+        visible = queryset if self.request.user.role in ("encargado", "barista") else queryset.filter(customer=self.request.user)
         if self.request.query_params.get("status"):
             visible = visible.filter(status=self.request.query_params["status"])
         if self.request.query_params.get("date"):
@@ -80,8 +80,8 @@ class OrderViewSet(viewsets.ModelViewSet):
     @action(detail=True, methods=["post"])
     @transaction.atomic
     def advance(self, request, pk=None):
-        if request.user.role != "encargado":
-            raise PermissionDenied("Solo el encargado puede avanzar pedidos.")
+        if request.user.role not in ("encargado", "barista"):
+            raise PermissionDenied("Solo el encargado o el barista pueden avanzar pedidos.")
         order = self.get_object()
         progression = [Order.PENDING, Order.PREPARING, Order.READY, Order.DELIVERED]
         if order.status not in progression:

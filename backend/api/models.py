@@ -6,7 +6,8 @@ from django.db import models
 class User(AbstractUser):
     CLIENT = "cliente"
     STAFF = "encargado"
-    ROLE_CHOICES = [(CLIENT, "Cliente"), (STAFF, "Encargado")]
+    BARISTA = "barista"
+    ROLE_CHOICES = [(CLIENT, "Cliente"), (STAFF, "Encargado"), (BARISTA, "Barista")]
     role = models.CharField(max_length=12, choices=ROLE_CHOICES, default=CLIENT)
 
 

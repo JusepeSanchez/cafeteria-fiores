@@ -10,4 +10,4 @@ class IsStaffRole(BasePermission):
 
 class IsOrderOwnerOrStaff(BasePermission):
     def has_object_permission(self, request, view, obj):
-        return request.user.role == "encargado" or obj.customer_id == request.user.id
+        return request.user.role in ("encargado", "barista") or obj.customer_id == request.user.id
